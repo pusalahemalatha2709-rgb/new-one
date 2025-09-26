@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Heart Disease Predictor (HTML + TensorFlow.js)</title>
+  <style>
+    body{font-family:Inter,system-ui,Arial, Helvetica, sans-serif;background:#f6f8fa;color:#0f172a;padding:28px}
+    .card{max-width:780px;margin:18px auto;padding:20px;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(2,6,23,0.08)}
+    label{display:block;margin-top:12px;font-weight:600}
+    input,select{width:100%;padding:8px;margin-top:6px;border:1px solid #e2e8f0;border-radius:8px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    button{margin-top:18px;padding:10px 14px;border-radius:10px;border:0;background:#0ea5a4;color:white;font-weight:700;cursor:pointer}
+    #result{margin-top:18px;font-weight:700}
+    small.note{display:block;margin-top:8px;color:#475569}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Heart Disease Predictor</h2>
+    <p class="note">This page uses TensorFlow.js to load a model at <code>./model/model.json</code>. See comments in the code for how to export your Keras/TensorFlow model to TFJS format.</p>
+
+    <form id="predict-form">
+      <div class="row">
+        <div>
+          <label>Age</label>
+          <input type="number" id="age" value="63" step="1" required>
+        </div>
+        <div>
+          <label>Sex (0 = female, 1 = male)</label>
+          <input type="number" id="sex" value="1" min="0" max="1" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Chest Pain Type (cp) 0-3</label>
+          <input type="number" id="cp" value="3" min="0" max="3" required>
+        </div>
+        <div>
+          <label>Resting Blood Pressure (trestbps)</label>
+          <input type="number" id="trestbps" value="145" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Serum Cholesterol (chol)</label>
+          <input type="number" id="chol" value="233" required>
+        </div>
+        <div>
+          <label>Fasting Blood Sugar > 120 mg/dl (fbs) 0/1</label>
+          <input type="number" id="fbs" value="1" min="0" max="1" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Resting ECG (restecg) 0-2</label>
+          <input type="number" id="restecg" value="0" min="0" max="2" required>
+        </div>
+        <div>
+          <label>Max Heart Rate Achieved (thalach)</label>
+          <input type="number" id="thalach" value="150" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Exercise Induced Angina (exang) 0/1</label>
+          <input type="number" id="exang" value="0" min="0" max="1" required>
+        </div>
+        <div>
+          <label>ST Depression (oldpeak)</label>
+          <input type="number" id="oldpeak" value="2.3" step="0.1" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Slope of peak exercise ST segment (slope) 0-2</label>
+          <input type="number" id="slope" value="0" min
